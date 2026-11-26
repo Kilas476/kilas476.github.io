@@ -1,6 +1,6 @@
 // // Data for dropdown options
 // const options = [
-// { name: "Default", icon: "/app.png", title: "Home | Hypackel" },
+// { name: "Default", icon: "/app.png", title: "Home | WilderBB" },
 // { name: "Google", icon: "/favicon/google.png", title: "Google" },
 // {
 // 	name: "Drive",
@@ -265,39 +265,6 @@
 //   // Run the function to create the collapsible dropdown
 //   createCollapsibleDropdown();
 
-document.addEventListener("DOMContentLoaded", () => {
-  // Check if the URL is not localhost or 127.0.0.1
-  const isLocalhost = ["localhost", "127.0.0.1"].includes(
-    window.location.hostname
-  );
-
-  if (!isLocalhost) {
-    console.log("script injection complete");
-    
-    // Create and inject Google Ads script
-    const adsScript = document.createElement("script");
-    adsScript.async = true;
-    adsScript.src =
-      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7128870281959256";
-    adsScript.crossOrigin = "anonymous";
-    document.head.prepend(adsScript);
-
-    // Create and inject the new script
-    // const adsnew = document.createElement("script");
-    // adsnew.async = false;
-    // adsnew.src = "//supportinggenericexchanged.com/bb/17/d3/bb17d3ab88079f141f02b3e11ddbb9d9.js"; // Replace with your actual script URL
-    // adsnew.crossOrigin = "anonymous";
-    // document.head.prepend(adsnew);
-
-    // Create and inject the new profitablecpmrate script
-    // const profitableScript = document.createElement("script");
-    // profitableScript.type = "text/javascript";
-    // profitableScript.src = "//pl25670344.profitablecpmrate.com/e7/17/6f/e7176ff7610330dacbc075a48b1cc2ea.js";
-    // document.head.appendChild(profitableScript);
-  } else {
-    console.log("script injection failed");
-  }
-});
 
 // ____________________________
 // SCRIPTREST.js STUFF
@@ -347,24 +314,6 @@ function script(text) {
 // SCRIPT INJECTION
 // ====================================
 
-var gaenabled = window.localStorage.getItem("ga");
-if (gaenabled == "false") {
-  script("Skipped GA injection because it is disabled by the user.");
-} else {
-  const gascript = document.createElement("script");
-  gascript.setAttribute("async", "");
-  gascript.setAttribute(
-    "src",
-    "https://www.googletagmanager.com/gtag/js?id=G-B9G5BGGE28"
-  );
-  const inlinegascript = document.createElement("script");
-  inlinegascript.innerHTML = ` window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-B9G5BGGE28');`;
-  document.head.append(gascript, inlinegascript);
-  script("Injected script 1/3");
-}
 
 document.addEventListener("DOMContentLoaded", (event) => {
   setIcon();
@@ -615,7 +564,7 @@ function setIcon() {
     {
       name: "Default",
       icon: "/app.png",
-      title: "Home | Hypackel",
+      title: "Home | WilderBB",
     },
     {
       name: "Schoology",
@@ -682,7 +631,7 @@ function setIcon() {
       icon: "/favicon/onc.ico",
       title: "My Grades - OnCourse Connect",
     },
-    { name: "Default", icon: "/app.png", title: "Home | Hypackel" },
+    { name: "Default", icon: "/app.png", title: "Home | WilderBB" },
     { name: "Google", icon: "/favicon/google.png", title: "Google" },
     {
       name: "Drive",
@@ -850,7 +799,7 @@ function setIcon() {
   ];
 
   let iconURL = "https://d3rtzzzsiu7gdr.cloudfront.net/assets/img/app.png"; // Default icon URL
-  let documentTitle = "Home | Hypackel"; // Default document title
+  let documentTitle = "Home | WilderBB"; // Default document title
 
   if (
     localStorage.getItem("tabCloak") == null ||
