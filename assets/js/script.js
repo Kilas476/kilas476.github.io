@@ -1,6 +1,6 @@
 // // Data for dropdown options
 // const options = [
-// { name: "Default", icon: "/assets/img/wilderbb-icon.svg", title: "Home | WilderBB" },
+// { name: "Default", icon: "/assets/img/logo-64.png", title: "Home | WilderBB" },
 // { name: "Google", icon: "/favicon/google.png", title: "Google" },
 // {
 // 	name: "Drive",
@@ -324,7 +324,7 @@ function createTabCloakButtons() {
   const tabCloakOptions = [
     {
       name: "Default",
-      icon: "/assets/img/wilderbb-icon.svg",
+      icon: "/assets/img/logo-64.png",
     },
     {
       name: "Schoology",
@@ -563,7 +563,7 @@ function setIcon() {
   const tabCloakOptions = [
     {
       name: "Default",
-      icon: "/assets/img/wilderbb-icon.svg",
+      icon: "/assets/img/logo-64.png",
       title: "Home | WilderBB",
     },
     {
@@ -631,7 +631,7 @@ function setIcon() {
       icon: "/favicon/onc.ico",
       title: "My Grades - OnCourse Connect",
     },
-    { name: "Default", icon: "/assets/img/wilderbb-icon.svg", title: "Home | WilderBB" },
+    { name: "Default", icon: "/assets/img/logo-64.png", title: "Home | WilderBB" },
     { name: "Google", icon: "/favicon/google.png", title: "Google" },
     {
       name: "Drive",
@@ -798,7 +798,7 @@ function setIcon() {
     }, // Assuming this is a local path
   ];
 
-  let iconURL = "/assets/img/wilderbb-icon.svg"; // Default icon URL
+  let iconURL = "/assets/img/logo-64.png"; // Default icon URL
   let documentTitle = "Home | WilderBB"; // Default document title
 
   if (

@@ -51,7 +51,14 @@ a:hover { color: var(--wb-yellow-hi); }
   font: 700 24px/1 var(--wb-display); letter-spacing: .02em;
   color: var(--wb-text) !important; text-decoration: none !important;
 }
-.wb-brand span { color: var(--wb-yellow); }
+.wb-brand { display: inline-flex; align-items: center; gap: 10px; }
+.wb-word { font-weight: inherit; }
+.wb-word span { color: var(--wb-yellow); }
+/* Site logo: /assets/img/logo.png */
+.wb-logo {
+  width: 36px; height: 36px; border-radius: 50%; flex: none;
+  box-shadow: 0 0 0 2px var(--wb-yellow);
+}
 .wb-links { display: flex; gap: 4px; }
 .wb-links a {
   font: 600 14px var(--wb-body); color: var(--wb-muted) !important; text-decoration: none !important;
