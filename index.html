@@ -73,6 +73,38 @@
     <a href="/library.html"><button class="zoom" id="gs" >Start Gaming!</button></a> <br> <br>
     <br><br><br><br><br><br><br><br><br>
   </p>
+  <!-- Fake 1-second loading screen when pressing Start Gaming -->
+  <div id="fake-loader" hidden>
+    <img src="/assets/img/loading-head.png" alt="">
+    <p>Loading...</p>
+  </div>
+  <style>
+    #fake-loader {
+      position: fixed; inset: 0; z-index: 99999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      background: rgba(10, 10, 12, 0.85); color: #fff; font: 600 26px "Poppins", sans-serif;
+    }
+    #fake-loader[hidden] { display: none; }
+    #fake-loader img {
+      width: min(40vw, 160px); border-radius: 50%;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      animation: fake-spin 1.1s linear infinite;
+    }
+    @keyframes fake-spin { to { transform: rotate(360deg); } }
+  </style>
+  <script>
+    (function () {
+      var loader = document.getElementById("fake-loader");
+      var link = document.getElementById("gs").closest("a");
+      link.addEventListener("click", function (e) {
+        e.preventDefault();
+        loader.hidden = false;
+        setTimeout(function () { window.location.href = link.href; }, 1000);
+      });
+      // Hide it again if the visitor comes back with the Back button
+      window.addEventListener("pageshow", function () { loader.hidden = true; });
+    })();
+  </script>
   <script src="/assets/js/script.js"></script>
 </body>
 
