@@ -1,6 +1,6 @@
 // // Data for dropdown options
 // const options = [
-// { name: "Default", icon: "/app.png", title: "Home | WilderBB" },
+// { name: "Default", icon: "/assets/img/wilderbb-icon.svg", title: "Home | WilderBB" },
 // { name: "Google", icon: "/favicon/google.png", title: "Google" },
 // {
 // 	name: "Drive",
@@ -324,7 +324,7 @@ function createTabCloakButtons() {
   const tabCloakOptions = [
     {
       name: "Default",
-      icon: "/app.png",
+      icon: "/assets/img/wilderbb-icon.svg",
     },
     {
       name: "Schoology",
@@ -563,7 +563,7 @@ function setIcon() {
   const tabCloakOptions = [
     {
       name: "Default",
-      icon: "/app.png",
+      icon: "/assets/img/wilderbb-icon.svg",
       title: "Home | WilderBB",
     },
     {
@@ -631,7 +631,7 @@ function setIcon() {
       icon: "/favicon/onc.ico",
       title: "My Grades - OnCourse Connect",
     },
-    { name: "Default", icon: "/app.png", title: "Home | WilderBB" },
+    { name: "Default", icon: "/assets/img/wilderbb-icon.svg", title: "Home | WilderBB" },
     { name: "Google", icon: "/favicon/google.png", title: "Google" },
     {
       name: "Drive",
@@ -798,7 +798,7 @@ function setIcon() {
     }, // Assuming this is a local path
   ];
 
-  let iconURL = "https://d3rtzzzsiu7gdr.cloudfront.net/assets/img/app.png"; // Default icon URL
+  let iconURL = "/assets/img/wilderbb-icon.svg"; // Default icon URL
   let documentTitle = "Home | WilderBB"; // Default document title
 
   if (
@@ -889,7 +889,8 @@ function setIcon() {
 
   if (selectedOption) {
     iconURL = selectedOption.icon;
-    documentTitle = selectedOption.title;
+    // "Default" keeps each page's own title; other cloaks pretend to be another site
+    documentTitle = selectedOption.name === "Default" ? document.title : selectedOption.title;
   }
 
   // Set the favicon and document title

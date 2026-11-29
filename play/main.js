@@ -149,7 +149,7 @@ document.addEventListener("DOMContentLoaded", () => {
 								<iframe class="game-iframe calc-height" id="game-area" src="${url}" width="480" height="800" scrolling="none" frameborder="0" allowfullscreen></iframe>
 								<div id="bottom-bar" class="d-flex justify-content-between align-items-center p-2 text-white">
 									<div class="bottom-bar-left d-flex align-items-center">
-										<img src="/app.png" alt="melogo" width="30" height="30" style="margin-right: 5px;" class="game-bar-icon">
+										<img src="/assets/img/wilderbb-icon.svg" alt="WilderBB" width="30" height="30" style="margin-right: 5px;" class="game-bar-icon">
 										<span class="game-bar-name text-truncate">${gameTitleElement.textContent}</span>
 									</div>
 									<div class="bottom-bar-center mx-auto text-center">

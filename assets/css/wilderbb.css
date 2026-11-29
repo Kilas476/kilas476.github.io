@@ -1,0 +1,287 @@
+/* ==========================================================================
+   WilderBB theme — yellow & grey
+   Loaded LAST on every page so it wins over the older stylesheets.
+   Change the colors here to restyle the whole site.
+   ========================================================================== */
+
+:root {
+  --wb-bg: #1b1c1f;          /* page background (charcoal) */
+  --wb-surface: #26282c;     /* cards, bars */
+  --wb-surface-2: #303237;   /* raised / hover surfaces */
+  --wb-line: #3b3e44;        /* borders */
+  --wb-text: #f2f1ec;        /* main text */
+  --wb-muted: #a6a8ad;       /* secondary text */
+  --wb-yellow: #ffc61a;      /* accent */
+  --wb-yellow-hi: #ffd54d;   /* accent hover */
+  --wb-ink: #17181a;         /* text on yellow */
+  --wb-radius: 12px;
+  --wb-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --wb-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+html { scrollbar-color: var(--wb-line) var(--wb-bg); }
+
+body {
+  background: var(--wb-bg) !important;
+  color: var(--wb-text) !important;
+  font-family: var(--wb-body) !important;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 !important;
+  overflow-x: hidden;
+}
+
+a { color: var(--wb-yellow); }
+a:hover { color: var(--wb-yellow-hi); }
+::selection { background: var(--wb-yellow); color: var(--wb-ink); }
+
+:focus-visible { outline: 2px solid var(--wb-yellow) !important; outline-offset: 2px; }
+
+/* ---------- Top bar ---------- */
+.wb-nav {
+  position: sticky; top: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px max(20px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left));
+  background: rgba(27, 28, 31, 0.92);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--wb-line);
+}
+.wb-brand {
+  font: 700 24px/1 var(--wb-display); letter-spacing: .02em;
+  color: var(--wb-text) !important; text-decoration: none !important;
+}
+.wb-brand span { color: var(--wb-yellow); }
+.wb-links { display: flex; gap: 4px; }
+.wb-links a {
+  font: 600 14px var(--wb-body); color: var(--wb-muted) !important; text-decoration: none !important;
+  padding: 8px 14px; border-radius: 999px; transition: background .15s, color .15s;
+}
+.wb-links a:hover { color: var(--wb-text) !important; background: var(--wb-surface); }
+.wb-links a.active { color: var(--wb-ink) !important; background: var(--wb-yellow); }
+@media (max-width: 480px) {
+  .wb-brand { font-size: 20px; }
+  .wb-links a { padding: 7px 10px; font-size: 13px; }
+}
+
+/* ---------- Buttons ---------- */
+.wb-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: 700 16px var(--wb-body); text-decoration: none !important; cursor: pointer;
+  border: 0; border-radius: 999px; padding: 14px 28px;
+  background: var(--wb-yellow); color: var(--wb-ink) !important;
+  box-shadow: 0 6px 0 #c79400, 0 10px 24px rgba(0, 0, 0, .35);
+  transition: transform .12s, box-shadow .12s, background .15s;
+}
+.wb-btn:hover { background: var(--wb-yellow-hi); transform: translateY(-1px); }
+.wb-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c79400, 0 4px 12px rgba(0, 0, 0, .35); }
+.wb-btn.ghost {
+  background: rgba(38, 40, 44, .85); color: var(--wb-text) !important;
+  box-shadow: inset 0 0 0 1px var(--wb-line);
+}
+.wb-btn.ghost:hover { background: var(--wb-surface-2); }
+
+/* ---------- Page shell ---------- */
+.wb-page {
+  max-width: 1200px; margin: 0 auto;
+  padding: 28px max(20px, env(safe-area-inset-right)) 64px max(20px, env(safe-area-inset-left));
+}
+.wb-eyebrow {
+  font: 600 12px var(--wb-body); letter-spacing: .14em; text-transform: uppercase; color: var(--wb-yellow);
+}
+.wb-h1 { font: 700 clamp(30px, 5vw, 44px)/1.05 var(--wb-display); margin: 6px 0 8px; text-wrap: balance; }
+.wb-h2 { font: 700 22px/1.2 var(--wb-display); margin: 0; }
+.wb-sub { color: var(--wb-muted); margin: 0; }
+
+/* ---------- Home ---------- */
+.wb-home {
+  min-height: calc(100vh - 61px);
+  display: grid; place-items: center; text-align: center;
+  padding: 40px max(20px, env(safe-area-inset-right)) 60px max(20px, env(safe-area-inset-left));
+}
+.wb-hero { display: grid; gap: 14px; justify-items: center; max-width: 640px; }
+.wb-hero .wb-title {
+  font: 700 clamp(56px, 12vw, 120px)/.9 var(--wb-display); margin: 0; letter-spacing: .01em;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .85);
+}
+.wb-hero .wb-title span { color: var(--wb-yellow); }
+.wb-hero .wb-tag {
+  font-size: 17px; color: var(--wb-text); margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .9);
+}
+.wb-pill {
+  display: inline-flex; gap: 8px; align-items: center;
+  font: 600 13px var(--wb-body); color: var(--wb-ink); background: var(--wb-yellow);
+  padding: 5px 12px; border-radius: 999px; font-variant-numeric: tabular-nums;
+}
+.wb-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+
+/* ---------- Games page ---------- */
+.wb-games-head {
+  display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; justify-content: space-between;
+  margin-bottom: 26px;
+}
+.wb-search-wrap { position: relative; flex: 1 1 280px; max-width: 420px; }
+.wb-search-wrap i {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--wb-muted); pointer-events: none;
+}
+input.searchforapps, .wb-search {
+  width: 100% !important; display: block !important; text-align: left !important;
+  font: 500 15px var(--wb-body) !important; color: var(--wb-text) !important;
+  background: var(--wb-surface) !important; border: 1px solid var(--wb-line) !important;
+  border-radius: 999px !important; padding: 12px 18px 12px 42px !important;
+  box-shadow: none !important; transition: border-color .15s !important;
+}
+input.searchforapps::placeholder { color: var(--wb-muted); }
+input.searchforapps:focus { border-color: var(--wb-yellow) !important; outline: none; width: 100% !important; }
+
+.wb-section { margin-bottom: 34px; }
+.wb-section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+
+/* "Jump Back In" row (hidden entirely until there are recent games) */
+.wb-section:has(#recentPlaysContainer:empty) { display: none; }
+#recentplaystext { font: 700 22px/1.2 var(--wb-display) !important; margin: 0; }
+#recentPlaysContainer { gap: 12px !important; scroll-snap-type: x mandatory; }
+.game-item {
+  flex: 0 0 220px !important; width: 220px !important; height: 130px !important;
+  border-radius: var(--wb-radius) !important; overflow: hidden; scroll-snap-align: start;
+  background: var(--wb-surface); border: 1px solid var(--wb-line);
+}
+.game-item img { width: 100%; height: 100%; object-fit: cover; }
+.game-item .overlay { background: linear-gradient(transparent 35%, rgba(0, 0, 0, .85)) !important; opacity: 1 !important; }
+.game-item .overlay-content h1 { font: 700 15px var(--wb-body) !important; color: #fff; }
+.game-item:hover { border-color: var(--wb-yellow); }
+.prev-button, .next-button { color: #fff; border: 0; }
+
+/* Game grid */
+#app-list, .app-list {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px !important; align-items: stretch !important; color: var(--wb-text);
+}
+#app-list > div { min-width: 0; display: flex; }
+.app-card {
+  position: relative; width: 100% !important; max-width: none !important; min-height: 0 !important;
+  padding: 0 !important; margin: 0 !important; gap: 0;
+  background: var(--wb-surface) !important; border: 1px solid var(--wb-line);
+  border-radius: var(--wb-radius) !important; overflow: hidden; cursor: pointer;
+  box-shadow: none !important; transition: transform .15s, border-color .15s, box-shadow .15s !important;
+  animation: none !important;
+}
+.app-card:hover {
+  background: var(--wb-surface-2) !important; border-color: var(--wb-yellow);
+  transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0, 0, 0, .4) !important;
+}
+.app-card > div { display: block !important; width: 100%; }
+.app-card .app-image {
+  display: block; width: 100% !important; height: auto !important; aspect-ratio: 16 / 10;
+  object-fit: cover; border-radius: 0 !important; background: var(--wb-surface-2);
+}
+.app-card br { display: none; }
+.app-card .gms-title {
+  font: 600 14px/1.3 var(--wb-body) !important; margin: 0 !important; padding: 10px 12px 12px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis !important; text-align: left;
+}
+.app-card .fa-cloud {
+  font-size: 13px !important; top: 8px !important; right: 8px !important; padding: 5px 6px;
+  background: rgba(0, 0, 0, .65); border-radius: 999px; color: var(--wb-yellow) !important;
+}
+#loadMoreButton {
+  font: 600 14px var(--wb-body); color: var(--wb-muted) !important; background: none; border: 0;
+}
+
+/* ---------- Player page ---------- */
+.wb-back {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 16px;
+  font: 600 14px var(--wb-body); color: var(--wb-muted) !important; text-decoration: none !important;
+}
+.wb-back:hover { color: var(--wb-yellow) !important; }
+#play-now-btn {
+  margin: 0 !important; width: auto !important; height: auto !important; min-width: 0 !important;
+  white-space: nowrap; line-height: 1.2 !important; display: inline-flex !important; align-items: center;
+}
+#mobile-back-button { display: none; }
+.game-iframe { display: block; width: 100%; height: 520px; border: 0; }
+#game-player:fullscreen #game-placeholder,
+#game-player:fullscreen .game-iframe { height: 100vh !important; }
+.wb-player-grid { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px; align-items: start; }
+@media (max-width: 900px) { .wb-player-grid { grid-template-columns: 1fr; } }
+.game-container {
+  background: var(--wb-surface); border: 1px solid var(--wb-line); border-radius: var(--wb-radius); overflow: hidden;
+}
+.game-iframe-container { background: #000; }
+#game-placeholder { position: relative; display: grid; place-items: center; overflow: hidden; }
+#game-placeholder .game-img {
+  position: absolute; inset: 0; width: 100% !important; height: 100% !important; object-fit: cover;
+  filter: blur(6px) brightness(.45); transform: scale(1.08);
+}
+#game-placeholder > div { position: relative; z-index: 1; }
+#play-now-btn {
+  font: 700 18px var(--wb-body) !important; color: var(--wb-ink) !important; background: var(--wb-yellow) !important;
+  border: 0 !important; border-radius: 999px !important; padding: 16px 40px !important;
+  box-shadow: 0 6px 0 #c79400, 0 12px 30px rgba(0, 0, 0, .5) !important; cursor: pointer;
+}
+#play-now-btn:hover { background: var(--wb-yellow-hi) !important; }
+#play-now-btn::before, #play-now-btn::after { display: none !important; }
+.game-info {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 14px 18px; border-top: 1px solid var(--wb-line);
+}
+.game-info .single-title { font: 700 24px/1.2 var(--wb-display) !important; margin: 0; color: var(--wb-text); }
+.fullscreen-btn {
+  font: 600 14px var(--wb-body) !important; color: var(--wb-ink) !important; background: var(--wb-yellow) !important;
+  border-radius: 999px !important; padding: 8px 16px !important; border: 0 !important;
+}
+.fullscreen-btn .b-icon { margin-right: 6px; }
+.fullscreen-btn-disabled { opacity: .45; pointer-events: none; }
+#FullscreenGlitchText { color: var(--wb-muted); margin-top: 18px; }
+#FullscreenGlitchUrl {
+  color: var(--wb-yellow) !important; font-family: var(--wb-body) !important; text-decoration: underline !important;
+}
+.wb-side-title { font: 700 18px var(--wb-display); margin: 0 0 12px; }
+#random-games { display: grid; gap: 12px; }
+#random-games .randcard {
+  background: var(--wb-surface) !important; border: 1px solid var(--wb-line) !important;
+  border-radius: var(--wb-radius) !important; overflow: hidden; cursor: pointer; margin: 0 !important;
+  transition: border-color .15s, transform .15s;
+}
+#random-games .randcard:hover { border-color: var(--wb-yellow) !important; transform: translateY(-2px); }
+#random-games .randcard .card-body { padding: 10px 12px !important; }
+#random-games .randcard .card-title { font: 600 14px var(--wb-body) !important; color: var(--wb-text) !important; margin: 0; }
+
+/* ---------- Settings ---------- */
+.wb-cards { display: grid; gap: 16px; max-width: 760px; }
+.wb-card {
+  background: var(--wb-surface); border: 1px solid var(--wb-line); border-radius: var(--wb-radius);
+  padding: 20px 22px;
+}
+.wb-card h2 { font: 700 19px var(--wb-display); margin: 0 0 4px; }
+.wb-card p { color: var(--wb-muted); margin: 0 0 14px; }
+.wb-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.wb-row p { margin: 0; }
+.wb-switch { position: relative; display: inline-block; width: 52px; height: 30px; flex: none; }
+.wb-switch input { opacity: 0; width: 0; height: 0; }
+.wb-switch span {
+  position: absolute; inset: 0; cursor: pointer; border-radius: 999px;
+  background: var(--wb-surface-2); border: 1px solid var(--wb-line); transition: background .15s;
+}
+.wb-switch span::before {
+  content: ""; position: absolute; width: 22px; height: 22px; left: 3px; top: 3px; border-radius: 50%;
+  background: var(--wb-muted); transition: transform .15s, background .15s;
+}
+.wb-switch input:checked + span { background: var(--wb-yellow); border-color: var(--wb-yellow); }
+.wb-switch input:checked + span::before { transform: translateX(22px); background: var(--wb-ink); }
+.wb-switch input:focus-visible + span { outline: 2px solid var(--wb-yellow); outline-offset: 2px; }
+#tabCloakButtons { display: flex; flex-wrap: wrap; gap: 10px; }
+.tabCloakiconButtons {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  font: 600 13px var(--wb-body); color: var(--wb-text); background: var(--wb-surface-2);
+  border: 1px solid var(--wb-line); border-radius: 999px; padding: 7px 14px 7px 8px;
+}
+.tabCloakiconButtons img { width: 20px; height: 20px; border-radius: 4px; }
+.tabCloakiconButtons:hover { border-color: var(--wb-yellow); }
+.tabCloakiconButtons.active { background: var(--wb-yellow); border-color: var(--wb-yellow); color: var(--wb-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
