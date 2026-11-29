@@ -37,8 +37,29 @@
         .loader-container {
             display: flex;
             flex-direction: column;
-            align-items: start;
+            align-items: center;
             gap: 20px;
+        }
+
+        /* Spinning head loading icon: /assets/img/loading-head.png */
+        .spinner {
+            width: min(40vw, 160px);
+            height: auto;
+            border-radius: 50%;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+            animation: spin 1.1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .spinner {
+                animation-duration: 4s;
+            }
         }
 
         .progress-bar {
@@ -98,9 +119,7 @@
 <body>
     <div id="particles-js"></div>
     <div class="loader-container">
-        <div class="progress-bar">
-            <div class="progress-pill"></div>
-        </div>
+        <img class="spinner" src="/assets/img/loading-head.png" alt="Loading">
         <h6>Loading...</h6>
     </div>
 </body>
