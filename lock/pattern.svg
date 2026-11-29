@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
-  <!-- WilderBB lock screen background tile. It repeats across the whole screen.
-       Replace this file to change the lock screen pattern. -->
-  <rect width="56" height="56" fill="#2b2d31"/>
-  <path d="M28 4 L52 28 L28 52 L4 28 Z" fill="none" stroke="#35383d" stroke-width="2"/>
-  <path d="M0 0 L4 0 L0 4 Z M56 0 L52 0 L56 4 Z M0 56 L4 56 L0 52 Z M56 56 L52 56 L56 52 Z" fill="#35383d"/>
-  <circle cx="28" cy="28" r="2.5" fill="#3d4046"/>
-</svg>
