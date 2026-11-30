@@ -289,6 +289,35 @@ input.searchforapps:focus { border-color: var(--wb-yellow) !important; outline: 
 .tabCloakiconButtons:hover { border-color: var(--wb-yellow); }
 .tabCloakiconButtons.active { background: var(--wb-yellow); border-color: var(--wb-yellow); color: var(--wb-ink); }
 
+/* ---------- Popup ---------- */
+.wb-modal {
+  position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
+  padding: 20px max(16px, env(safe-area-inset-right)) 20px max(16px, env(safe-area-inset-left));
+  background: rgba(10, 10, 12, 0.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  animation: wb-fade .2s ease-out;
+}
+.wb-modal[hidden] { display: none; }
+.wb-modal-card {
+  position: relative; width: 100%; max-width: 440px; overflow: hidden;
+  background: var(--wb-surface); border: 1px solid var(--wb-line); border-top: 4px solid var(--wb-yellow);
+  border-radius: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  animation: wb-pop .25s cubic-bezier(.2, .9, .3, 1.2);
+}
+.wb-modal-img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.wb-modal-body { padding: 18px 22px 22px; }
+.wb-modal-title { font: 700 26px/1.1 var(--wb-display); margin: 6px 0 8px; }
+.wb-modal-body p { color: var(--wb-muted); margin: 0 0 18px; }
+.wb-modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.wb-modal-actions .wb-btn { padding: 12px 22px; font-size: 15px; }
+.wb-modal-x {
+  position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; border-radius: 50%;
+  border: 0; cursor: pointer; background: rgba(0, 0, 0, .6); color: #fff; font-size: 16px;
+}
+.wb-modal-x:hover { background: var(--wb-yellow); color: var(--wb-ink); }
+@keyframes wb-fade { from { opacity: 0; } }
+@keyframes wb-pop { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+
 @media (prefers-reduced-motion: reduce) {
+  .wb-modal, .wb-modal-card { animation: none; }
   *, *::before, *::after { transition: none !important; }
 }

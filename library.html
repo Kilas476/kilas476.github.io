@@ -79,6 +79,44 @@
     </section>
   </main>
 
+  <!-- First-visit popup promoting Brooklyn Escape (shown once per browser) -->
+  <div class="wb-modal" id="promo" hidden role="dialog" aria-modal="true" aria-labelledby="promo-title">
+    <div class="wb-modal-card">
+      <button class="wb-modal-x" id="promo-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      <img class="wb-modal-img" src="/files/brooklyn-escape/thumb.jpg" alt="Brooklyn Escape title screen">
+      <div class="wb-modal-body">
+        <span class="wb-eyebrow">New &middot; WilderBB original</span>
+        <h2 id="promo-title" class="wb-modal-title">Try Brooklyn Escape</h2>
+        <p>Our own game. Dodge BB through six Brooklyn neighborhoods, grab flags, and make it to the subway.</p>
+        <div class="wb-modal-actions">
+          <a class="wb-btn" id="promo-play" href="/play/index.html?Brooklyn%20Escape"><i class="fa-solid fa-play"></i> Play it</a>
+          <button class="wb-btn ghost" id="promo-later">Maybe later</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var KEY = "wbb_seen_brooklyn_promo";
+      var seen = false;
+      try { seen = localStorage.getItem(KEY) === "1"; } catch (e) {}
+      if (seen) return;
+      var modal = document.getElementById("promo");
+      function close() {
+        modal.hidden = true;
+        document.removeEventListener("keydown", onKey);
+      }
+      function onKey(e) { if (e.key === "Escape") close(); }
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+      modal.hidden = false;
+      document.getElementById("promo-play").focus();
+      document.getElementById("promo-close").addEventListener("click", close);
+      document.getElementById("promo-later").addEventListener("click", close);
+      modal.addEventListener("click", function (e) { if (e.target === modal) close(); });
+      document.addEventListener("keydown", onKey);
+    })();
+  </script>
+
   <script src="/assets/js/script.js"></script>
   <script src="/assets/js/gms.js"></script>
 </body>
