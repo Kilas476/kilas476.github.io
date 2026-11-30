@@ -1,5 +1,11 @@
 [
 	{
+		"name": "Brooklyn Escape",
+		"url": "/files/brooklyn-escape/index.html",
+		"imageSrc": "/files/brooklyn-escape/thumb.jpg",
+		"tags": "WilderBB original, chase, arcade, pixel"
+	},
+	{
 		"url": "/files/fireboyandwater/forest.html",
 		"imageSrc": "/files/fireboyandwater/1.avif",
 		"name": "Fireboy and Watergirl. Forest Temple",
