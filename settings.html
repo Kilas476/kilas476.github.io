@@ -7,6 +7,7 @@
   <title>Settings | WilderBB</title>
   <meta name="robots" content="noindex">
 
+  <script src="/assets/js/escape.js"></script>
   <link rel="icon" type="image/png" href="/assets/img/logo-64.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,6 +35,27 @@
       <section class="wb-card">
         <div class="wb-row">
           <div>
+            <h2>Escape key</h2>
+            <p>Press this key anywhere on WilderBB, even mid-game, to log out instantly and jump to the study page.
+              You'll need the password to get back in.</p>
+          </div>
+          <label class="wb-switch">
+            <input type="checkbox" id="escape-on" aria-label="Escape key on" />
+            <span></span>
+          </label>
+        </div>
+        <div class="wb-esc-row">
+          <span class="wb-esc-label">Current key</span>
+          <kbd id="escape-key">`</kbd>
+          <button type="button" class="wb-btn ghost wb-btn-sm" id="escape-change">Change key</button>
+          <button type="button" class="wb-btn ghost wb-btn-sm" id="escape-reset">Reset to `</button>
+        </div>
+        <p class="wb-esc-hint" id="escape-hint" aria-live="polite"></p>
+      </section>
+
+      <section class="wb-card">
+        <div class="wb-row">
+          <div>
             <h2>Open in about:blank</h2>
             <p>Opens WilderBB inside a blank tab, so it won't show up in your browser history.</p>
           </div>
@@ -55,6 +77,61 @@
     </div>
   </main>
 
+  <script>
+    // Escape key settings (see /assets/js/escape.js)
+    (function () {
+      var esc = window.wbbEscape;
+      var on = document.getElementById("escape-on");
+      var keyEl = document.getElementById("escape-key");
+      var change = document.getElementById("escape-change");
+      var reset = document.getElementById("escape-reset");
+      var hint = document.getElementById("escape-hint");
+      var saved = esc.getKey();
+      var lastKey = saved || esc.DEFAULT_KEY;
+      try { lastKey = localStorage.getItem("wbb_escape_last") || lastKey; } catch (e) {}
+
+      function label(k) { return k === " " ? "Space" : k; }
+      function render() {
+        var k = esc.getKey();
+        on.checked = !!k;
+        keyEl.textContent = label(k || lastKey);
+        keyEl.classList.toggle("off", !k);
+        change.disabled = !k;
+      }
+      function remember(k) { lastKey = k; try { localStorage.setItem("wbb_escape_last", k); } catch (e) {} }
+
+      on.addEventListener("change", function () {
+        esc.setKey(on.checked ? lastKey : "");
+        hint.textContent = on.checked ? "Escape key on." : "Escape key off.";
+        render();
+      });
+      reset.addEventListener("click", function () {
+        esc.setKey(esc.DEFAULT_KEY); remember(esc.DEFAULT_KEY);
+        hint.textContent = "Escape key reset to `.";
+        render();
+      });
+      change.addEventListener("click", function () {
+        esc.paused = true;
+        hint.textContent = "Press the key you want to use (Esc to cancel)...";
+        change.textContent = "Waiting...";
+        function pick(e) {
+          e.preventDefault(); e.stopPropagation();
+          window.removeEventListener("keydown", pick, true);
+          esc.paused = false;
+          change.textContent = "Change key";
+          if (e.key === "Escape" || ["Shift", "Control", "Alt", "Meta", "Tab", "Enter"].indexOf(e.key) !== -1) {
+            hint.textContent = e.key === "Escape" ? "Cancelled." : "That key can't be used. Pick another one.";
+            return;
+          }
+          esc.setKey(e.key); remember(e.key);
+          hint.textContent = "Escape key set to " + label(e.key) + ".";
+          render();
+        }
+        window.addEventListener("keydown", pick, true);
+      });
+      render();
+    })();
+  </script>
   <script src="assets/js/settings.js"></script>
   <script src="assets/js/script.js"></script>
 </body>

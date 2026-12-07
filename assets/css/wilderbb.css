@@ -289,6 +289,19 @@ input.searchforapps:focus { border-color: var(--wb-yellow) !important; outline: 
 .tabCloakiconButtons:hover { border-color: var(--wb-yellow); }
 .tabCloakiconButtons.active { background: var(--wb-yellow); border-color: var(--wb-yellow); color: var(--wb-ink); }
 
+/* ---------- Escape key setting ---------- */
+.wb-esc-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.wb-esc-label { color: var(--wb-muted); font-size: 14px; }
+.wb-esc-row kbd {
+  min-width: 40px; text-align: center; font: 700 18px/1 ui-monospace, Consolas, monospace;
+  padding: 8px 12px; border-radius: 8px; color: var(--wb-ink); background: var(--wb-yellow);
+  box-shadow: 0 3px 0 #c79400;
+}
+.wb-esc-row kbd.off { background: var(--wb-surface-2); color: var(--wb-muted); box-shadow: none; }
+.wb-btn-sm { padding: 8px 14px !important; font-size: 13px !important; }
+.wb-btn:disabled { opacity: .45; cursor: not-allowed; }
+.wb-esc-hint { margin: 10px 0 0 !important; font-size: 13px; min-height: 1em; }
+
 /* ---------- Popup ---------- */
 .wb-modal {
   position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
