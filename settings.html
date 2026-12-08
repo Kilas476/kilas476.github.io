@@ -8,6 +8,7 @@
   <meta name="robots" content="noindex">
 
   <script src="/assets/js/escape.js"></script>
+  <script src="/assets/js/discreet.js"></script>
   <script src="/assets/js/chat.js" defer></script>
   <link rel="icon" type="image/png" href="/assets/img/logo-64.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,6 +34,37 @@
     <p class="wb-sub" style="margin-bottom: 24px;">Saved in this browser only.</p>
 
     <div class="wb-cards">
+      <section class="wb-card">
+        <div class="wb-row">
+          <div>
+            <h2>Discreet mode</h2>
+            <p>Hides the WilderBB name, logo and photos. Tabs say "Study Center" with a book icon.</p>
+          </div>
+          <label class="wb-switch">
+            <input type="checkbox" id="discreet-on" aria-label="Discreet mode" />
+            <span></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="wb-card">
+        <h2>Chat</h2>
+        <div class="wb-row" style="margin-top:10px">
+          <p>Pop-ups: show new messages in the corner for a few seconds.</p>
+          <label class="wb-switch">
+            <input type="checkbox" id="chat-popups" aria-label="Chat pop-ups" />
+            <span></span>
+          </label>
+        </div>
+        <div class="wb-row" style="margin-top:12px">
+          <p>Chat in games: keep the chat on the game page and in fullscreen.</p>
+          <label class="wb-switch">
+            <input type="checkbox" id="chat-ingame" aria-label="Chat in games" />
+            <span></span>
+          </label>
+        </div>
+      </section>
+
       <section class="wb-card">
         <div class="wb-row">
           <div>
@@ -79,6 +111,23 @@
   </main>
 
   <script>
+    // Discreet mode and chat switches
+    (function () {
+      function get(k, def) { try { var v = localStorage.getItem(k); return v === null ? def : v === "1"; } catch (e) { return def; } }
+      function set(k, v) { try { localStorage.setItem(k, v ? "1" : "0"); } catch (e) {} }
+      var d = document.getElementById("discreet-on");
+      d.checked = get("wbb_discreet", false);
+      d.addEventListener("change", function () { window.wbbDiscreet.set(d.checked); });
+      [["chat-popups", "wbb_chat_popups"], ["chat-ingame", "wbb_chat_ingame"]].forEach(function (p) {
+        var el = document.getElementById(p[0]);
+        el.checked = get(p[1], true);
+        el.addEventListener("change", function () {
+          set(p[1], el.checked);
+          if (window.wbbChat) window.wbbChat.refresh();
+        });
+      });
+    })();
+
     // Escape key settings (see /assets/js/escape.js)
     (function () {
       var esc = window.wbbEscape;

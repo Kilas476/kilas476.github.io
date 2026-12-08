@@ -65,6 +65,18 @@
 <body>
     <div class="loader">
         <img class="spinner" src="/assets/img/loading-head.png" alt="Loading">
+        <script>
+            // Discreet mode: plain spinning ring instead of the head
+            try {
+                if (localStorage.getItem("wbb_discreet") === "1") {
+                    var img = document.querySelector(".spinner");
+                    var ring = document.createElement("div");
+                    ring.className = "spinner";
+                    ring.style.cssText = "width:72px;height:72px;border-radius:50%;border:6px solid rgba(255,198,26,.25);border-top-color:#ffc61a;box-shadow:none";
+                    img.replaceWith(ring);
+                }
+            } catch (e) {}
+        </script>
         <div class="label">Loading<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
     </div>
 </body>

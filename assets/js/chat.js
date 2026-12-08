@@ -33,6 +33,9 @@
     "#wbb-chat .err{color:#ff8a7a;font-size:12px;padding:0 12px 6px}" +
     "#wbb-chat .join{padding:16px 14px;display:flex;flex-direction:column;gap:8px;margin:auto 0}" +
     "#wbb-chat .join p{margin:0;color:var(--wb-muted,#a6a8ad);font-size:13px}" +
+    "#wbb-chat .toast{position:absolute;left:0;bottom:52px;width:max-content;max-width:min(280px,calc(100vw - 32px));background:var(--wb-surface,#26282c);border:1px solid var(--wb-line,#3b3e44);border-left:3px solid var(--wb-yellow,#ffc61a);border-radius:10px;padding:8px 12px;font-size:13px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);overflow-wrap:anywhere;animation:wbbToast .2s ease-out}" +
+    "#wbb-chat .toast b{color:var(--wb-yellow,#ffc61a);margin-right:5px}" +
+    "@keyframes wbbToast{from{opacity:0;transform:translateY(6px)}}" +
     "#wbb-chat [hidden]{display:none!important}" +
     "@media (prefers-reduced-motion: reduce){#wbb-chat *{transition:none!important}}";
 
@@ -44,7 +47,9 @@
 
   var name = store.get(NAME_KEY) || "";
   var seen = parseInt(store.get(SEEN_KEY) || "0", 10) || 0;
-  var lastId = 0, messages = [], open = false, timer = null, busy = false;
+  var lastId = 0, messages = [], open = false, timer = null, busy = false, firstLoad = true, toastTimer = null;
+  function setting(k) { var v = store.get(k); return v === null ? true : v === "1"; }
+  var onPlayPage = location.pathname.indexOf("/play/") === 0;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -114,6 +119,11 @@
   panel.appendChild(list);
   panel.appendChild(err);
   panel.appendChild(form);
+  var toast = el("div", "toast");
+  toast.hidden = true;
+  toast.setAttribute("role", "status");
+  toast.addEventListener("click", function () { toast.hidden = true; setOpen(true); });
+  root.appendChild(toast);
   root.appendChild(btn);
   root.appendChild(panel);
 
@@ -172,6 +182,8 @@
       .then(function (data) {
         var got = (data && data.messages) || [];
         if (got.length) {
+          var fresh = got.filter(function (m) { return m.name !== name; });
+          if (!firstLoad && !open && fresh.length && setting("wbb_chat_popups") && !root.hidden) showToast(fresh[fresh.length - 1]);
           messages = messages.concat(got).slice(-100);
           lastId = got[got.length - 1].id;
           if (open) render();
@@ -179,6 +191,7 @@
           render();
         }
         updateDot();
+        firstLoad = false;
       })
       .catch(function () {})
       .then(function () { busy = false; schedule(); });
@@ -251,8 +264,30 @@
   input.addEventListener("input", function () { showErr(""); });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
 
+  function showToast(m) {
+    toast.textContent = "";
+    toast.appendChild(el("b", null, m.name));
+    toast.appendChild(document.createTextNode(m.text.length > 120 ? m.text.slice(0, 117) + "..." : m.text));
+    toast.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.hidden = true; }, 5000);
+  }
+
+  // Chat in games: hidden on game pages when off; follows the game into fullscreen when on.
+  function place() {
+    var ingame = setting("wbb_chat_ingame");
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    root.hidden = onPlayPage && !ingame;
+    var host = fs && ingame && fs.tagName !== "IFRAME" ? fs : document.body;
+    if (root.parentNode !== host) host.appendChild(root);
+  }
+  document.addEventListener("fullscreenchange", place);
+  document.addEventListener("webkitfullscreenchange", place);
+  window.wbbChat = { refresh: place };
+
   function mount() {
     document.body.appendChild(root);
+    place();
     layout();
     poll();
   }
