@@ -290,9 +290,9 @@ input.searchforapps:focus { border-color: var(--wb-yellow) !important; outline: 
 .tabCloakiconButtons.active { background: var(--wb-yellow); border-color: var(--wb-yellow); color: var(--wb-ink); }
 
 /* ---------- Discreet mode (assets/js/discreet.js) ---------- */
-html[data-discreet] .wb-logo,
 html[data-discreet] #fake-loader img { display: none !important; }
-html[data-discreet] body { background: var(--wb-bg) !important; }
+html[data-discreet] .wb-logo { border-radius: 8px; box-shadow: none; } /* swapped to a book icon by discreet.js */
+html[data-discreet] body { background: var(--wb-bg) !important; } /* no home page photo */
 html[data-discreet] .wb-hero .wb-title { font-size: clamp(44px, 9vw, 84px); text-shadow: none; }
 html[data-discreet] .wb-hero .wb-tag { text-shadow: none; }
 

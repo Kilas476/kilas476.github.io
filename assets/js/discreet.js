@@ -34,6 +34,9 @@
     }
     var words = document.querySelectorAll(".wb-word, .wb-hero .wb-title");
     for (var j = 0; j < words.length; j++) words[j].textContent = "Study Center";
+    // top-left logo becomes a book
+    var logos = document.querySelectorAll(".wb-logo");
+    for (var k = 0; k < logos.length; k++) { logos[k].src = BOOK; logos[k].alt = ""; }
   }
   if (document.readyState !== "loading") apply();
   else document.addEventListener("DOMContentLoaded", apply);
