@@ -284,6 +284,12 @@
 		"name": "COD Zombies"
 	},
 	{
+		"name": "NZ: Portable",
+		"url": "/files/nzp-portable/index.html",
+		"imageSrc": "/files/nzp-gay/splash.png",
+		"tags": "zombies, shooter, fps, latest version"
+	},
+	{
 		"url": "/files/keylimba/index.html",
 		"imageSrc": "/files/keylimba/splash.webp",
 		"name": "Keylimba"
