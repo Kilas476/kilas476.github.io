@@ -31,6 +31,7 @@
     if (window.wbbEscape && window.wbbEscape.paused) return; // Settings is recording a new key
     var k = getKey();
     if (!k || e.key !== k) return;
+    if (e.target && e.target.closest && e.target.closest("[data-noescape]")) return; // typing in chat
     e.preventDefault();
     e.stopPropagation();
     escapeNow();
