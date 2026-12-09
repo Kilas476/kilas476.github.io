@@ -159,6 +159,7 @@ input.searchforapps:focus { border-color: var(--wb-yellow) !important; outline: 
 .game-item .overlay-content h1 { font: 700 15px var(--wb-body) !important; color: #fff; }
 .game-item:hover { border-color: var(--wb-yellow); }
 .prev-button, .next-button { color: #fff; border: 0; }
+.prev-button.hidden, .next-button.hidden { display: none !important; }
 
 /* Game grid */
 #app-list, .app-list {

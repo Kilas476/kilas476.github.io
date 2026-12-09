@@ -301,14 +301,25 @@ document.addEventListener("DOMContentLoaded", () => {
 		}, 0); // Delay of 500 milliseconds
 	}
 
-	// Update back button visibility based on scroll position
-	gamesContainerSingleRow.addEventListener("scroll", () => {
-		if (gamesContainerSingleRow.scrollLeft > 0) {
-			prevButtonSingleRow.classList.remove("hidden");
-		} else {
-			prevButtonSingleRow.classList.add("hidden");
-		}
-	});
+	// Show each arrow only when there's more to scroll in that direction
+	function updateArrows() {
+		const c = gamesContainerSingleRow;
+		const slack = 24; // ignore tiny overflows (card spacing)
+		const canLeft = c.scrollLeft > slack;
+		const canRight = c.scrollLeft + c.clientWidth < c.scrollWidth - slack;
+		prevButtonSingleRow.classList.toggle("hidden", !canLeft);
+		nextButtonSingleRow.classList.toggle("hidden", !canRight);
+	}
+	gamesContainerSingleRow.addEventListener("scroll", updateArrows, { passive: true });
+	window.addEventListener("resize", updateArrows);
+	new MutationObserver(() => {
+		updateArrows();
+		// images change the row's width as they load
+		gamesContainerSingleRow.querySelectorAll("img").forEach((img) => {
+			if (!img.complete) img.addEventListener("load", updateArrows, { once: true });
+		});
+	}).observe(gamesContainerSingleRow, { childList: true, subtree: true });
+	updateArrows();
 	// Load games for single row from JSON file
 	function loadImagesForSingleRow() {
 		const recentPlaysData = JSON.parse(localStorage.getItem("recentPlays"));
